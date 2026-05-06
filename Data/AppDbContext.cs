@@ -4,23 +4,25 @@ using QlChoThueNha1.Models;
 namespace QlChoThueNha1.Data
 {
     public class AppDbContext : DbContext
+    /// Lớp AppDbContext: Đóng vai trò là cầu nối giữa mã nguồn C# và Cơ sở dữ liệu SQL Server.
+    /// Quản lý việc truy vấn, lưu trữ và thiết lập các mối quan hệ thực thể.
     {
         public AppDbContext(DbContextOptions<AppDbContext> options)
             : base(options)
         {
         }
+        // ============================================================
+        // ĐỊNH NGHĨA CÁC BẢNG (TABLES) TRONG CƠ SỞ DỮ LIỆU
+        // ============================================================
         public DbSet<HouseType> HouseTypes { get; set; }
         public DbSet<User> Users { get; set; }
         public DbSet<House> Houses { get; set; }
         public DbSet<RentalRequest> RentalRequests { get; set; }
-
+        /// Hàm OnModelCreating: Nơi cấu hình chi tiết về Schema(lược đồ CSDL), quan hệ và khởi tạo dữ liệu mẫu.
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-
-            // =========================
-            // Seed HouseType
-            // =========================
+            // 1. Khởi tạo dữ liệu mẫu cho HouseType (Loại nhà)
             modelBuilder.Entity<HouseType>().HasData(
                 new HouseType
                 {
@@ -41,10 +43,7 @@ namespace QlChoThueNha1.Data
                     Description = "Nhà riêng biệt, không gian rộng rãi"
                 }
             );
-
-            // =========================
-            // Seed User (Admin + Customer)
-            // =========================
+            // 2. Khởi tạo dữ liệu mẫu cho User (Admin & Khách hàng)
             _ = modelBuilder.Entity<User>().HasData(
                 new User
                 {
@@ -61,7 +60,7 @@ namespace QlChoThueNha1.Data
                     Password = "123456",
                     Email = "customer1@gmail.com",
                     FullName = "Nguyễn Văn A",
-                   
+
                     Role = "Customer"
                 },
                 new User
@@ -71,14 +70,13 @@ namespace QlChoThueNha1.Data
                     Password = "123456",
                     Email = "customer2@gmail.com",
                     FullName = "Trần Thị B",
-                    
+
                     Role = "Customer"
                 }
             );
 
-            // =========================
-            // Seed House
-            // =========================
+            // 3. Khởi tạo dữ liệu mẫu cho House (Căn nhà)
+
             modelBuilder.Entity<House>().HasData(
                 new House
                 {
@@ -142,9 +140,9 @@ namespace QlChoThueNha1.Data
                 }
             );
 
-            // =========================
-            // Seed RentalRequest (Mẫu)
-            // =========================
+
+            // 4. Khởi tạo dữ liệu mẫu cho RentalRequest (Đơn thuê mẫu)
+
             modelBuilder.Entity<RentalRequest>().HasData(
                 new RentalRequest
                 {
@@ -159,22 +157,20 @@ namespace QlChoThueNha1.Data
                 }
             );
 
-            // =========================
-            // Configure Relationships
-            // =========================
+            // CẤU HÌNH CÁC MỐI QUAN HỆ (FLUENT API)
+            // Quan hệ: 1 Nhà có nhiều Đơn thuê - 1 Đơn thuê thuộc về 1 Nhà
             modelBuilder.Entity<RentalRequest>()
                 .HasOne(r => r.House)
                 .WithMany(h => h.RentalRequests)
                 .HasForeignKey(r => r.HouseId)
-                .OnDelete(DeleteBehavior.Restrict);
-
+                .OnDelete(DeleteBehavior.Restrict); // Không cho phép xóa Nhà nếu đã có đơn thuê
+                                                    // Quan hệ: 1 Người dùng có nhiều Đơn thuê - 1 Đơn thuê thuộc về 1 Người dùng
             modelBuilder.Entity<RentalRequest>()
                 .HasOne(r => r.User)
                 .WithMany(u => u.RentalRequests)
-
                 .HasForeignKey(r => r.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
-
+                .OnDelete(DeleteBehavior.Restrict); // Không cho phép xóa Người dùng nếu đã có đơn thuê
+                                                    // Quan hệ: 1 Loại nhà có nhiều Nhà - 1 Nhà thuộc về 1 Loại nhà
             modelBuilder.Entity<House>()
                 .HasOne(h => h.HouseType)
                 .WithMany(ht => ht.Houses)

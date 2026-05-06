@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-
+//lưu thông tin loại nhà cho thuê(nhà nguyên căn chung cư..)
 namespace QlChoThueNha1.Models
 {
     public class HouseType

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-
+//lưu thông tin người dùng đăng ký tài khoản để gửi yêu cầu thuê nhà
 namespace QlChoThueNha1.Models
 {
     public class User

@@ -1,6 +1,6 @@
 ﻿namespace QlChoThueNha1.Models
 {
-    public class Tenant
+    public class Tenant //lưu thông tin người thuê nhà
     {
         public int TenantId { get; set; }
         public string FullName { get; set; }

@@ -1,7 +1,8 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-
+//lưu thông tin yêu cầu thuê nhà của người dùng
+//người dùng gửi yêu cầu thuê
 namespace QlChoThueNha1.Models
 {
     public class RentalRequest
@@ -9,7 +10,7 @@ namespace QlChoThueNha1.Models
         [Key]
         public int Id { get; set; }
 
-        // Foreign key to House
+        //
         [Required]
         public int HouseId { get; set; }
 
